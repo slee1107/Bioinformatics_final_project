@@ -32,4 +32,15 @@ curl -fL --range 144890681856-145480419896 --max-filesize 589738041 \
 ### FinnGen
 After creating an account with the website: https://elomake.helsinki.fi/lomakkeet/124935/lomake.html, the summary statistics for the two phenotypes (exposure: K11_REFLUX, outcome: K11_DIAHER) were downloaded.
 
+### LD References for MR analysis
+This repo provides linkage disequilibrium (LD) reference panels for the 5 major 1000 Genomes project superpopulations: https://zenodo.org/records/21422694.
+
+To be able to cross compare results against the Chen et al. study (https://pmc.ncbi.nlm.nih.gov/articles/PMC12419424/), only the LD reference from European ancestry was used. To untar only the EUR files, run the following in the terminal:
+
+mkdir -p 1kg_EUR
+
+tar -xvzf "1kg.v3 (1).tgz" -C 1kg_EUR \
+  --include='*EUR.bed' \
+  --include='*EUR.bim' \
+  --include='*EUR.fam'
 
