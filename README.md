@@ -14,6 +14,9 @@ Plots were generated using ggplot, where the results of _run_mr_methods_ and _po
 Two main analyses were performed: (1) MVP GERD -> MVP Diaphragmatic Hernia (2) MVP GERD -> FinnGen Diaphragmatic Hernia where the results were subsequently meta-analyzed and stratified based on methodology. 
 
 ## Data sources
+
+All SNP summary stats are in the /data folder.
+
 ### Million Veteran Program
 The MVP summary statistics for the two phenotypes (exposure: GERD, phecode 530.11, outcome: diaphragmatic hernia, phecode 550.2) using the following in the terminal:
 
@@ -44,8 +47,8 @@ tar -xvzf "1kg.v3 (1).tgz" -C 1kg_EUR \
   --include='*EUR.bim' \
   --include='*EUR.fam'
 
-**LD clumping requires PLINK 1.9**. For CoCalc, download the Linux build from the official PLINK download page (https://www.cog-genomics.org/plink/1.9/#download), place the executable at tools/plink, and run chmod +x tools/plink.
+**LD clumping requires PLINK 1.9**. For CoCalc, download the Linux build from the official PLINK download page (https://www.cog-genomics.org/plink/1.9/#download), place the executable at tools/plink, and run chmod +x tools/plink. If running local, then download the Mac equivalent PLINK.
 
-The reference files are in the reference/ folder (EUR.bed, EUR.bim, and EUR.fam). Run the analysis from the repository root with plink_bin = "tools/plink" and bfile = "ref/EUR".
+The reference files are in the ref/ folder (EUR.bed, EUR.bim, and EUR.fam). Run the analysis from the repository root with plink_bin = "tools/plink" and bfile = "ref/EUR".
 
 **Please note that the plink executable should already be downloaded under the P00_Final_Project_data/tools folder**
