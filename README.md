@@ -33,7 +33,7 @@ curl -fL --range 144890681856-145480419896 --max-filesize 589738041 \
   gzip -t mvp_diaphragmatic_hernia_eur.tsv.gz && echo "Hernia download verified"
 
 ### FinnGen
-After creating an account with the website: https://elomake.helsinki.fi/lomakkeet/124935/lomake.html, the summary statistics for the two phenotypes (exposure: K11_REFLUX, outcome: K11_DIAHER) were downloaded.
+After creating an account with the website: https://elomake.helsinki.fi/lomakkeet/124935/lomake.html, the summary statistics for the two phenotypes (exposure: K11_REFLUX, outcome: K11_DIAHER) were downloaded from this link: https://console.cloud.google.com/storage/browser/finngen-public-data-r13/summary_stats;tab=objects.
 
 ### LD References for MR analysis
 This repo provides linkage disequilibrium (LD) reference panels for the 5 major 1000 Genomes project superpopulations: https://zenodo.org/records/21422694.
