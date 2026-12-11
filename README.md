@@ -6,7 +6,7 @@ First part of the code is doing data preprocessing to (1) Filter SNPs by p value
 
 Please note that you have to first update the path to where you have cloned the repo in the following code section:
 
-#Change this one line to point to your local clone.
+#**Change this one line to point to your local clone.**
 
 repo_root <- normalizePath("~/Documents/Bioinformatics/final_project", mustWork = TRUE)
 
