@@ -12,3 +12,24 @@ Plots were generated using ggplot, where the results of _run_mr_methods_ and _po
 
 ## Main analyses
 Two main analyses were performed: (1) MVP GERD -> MVP Diaphragmatic Hernia (2) MVP GERD -> FinnGen Diaphragmatic Hernia where the results were subsequently meta-analyzed and stratified based on methodology. 
+
+## Data sources
+### Million Veteran Program
+The MVP summary statistics for the two phenotypes (exposure: GERD, phecode 530.11, outcome: diaphragmatic hernia, phecode 550.2) using the following in the terminal:
+
+url='https://ftp.ncbi.nlm.nih.gov/dbgap/studies/phs002453/analyses/GIA/phs002453.MVP_R4.1000G_AGR.GIA.PheCodes_DigestiveSystem_batch1.analysis-PI.MULTI.tar'
+
+#GERD, phecode 530.11
+curl -fL --range 137350226944-137927808654 --max-filesize 577581711 \
+  -o mvp_gerd_eur.tsv.gz "$url" &&
+  gzip -t mvp_gerd_eur.tsv.gz && echo "GERD download verified"
+
+#Diaphragmatic hernia, phecode 550.2
+curl -fL --range 144890681856-145480419896 --max-filesize 589738041 \
+  -o mvp_diaphragmatic_hernia_eur.tsv.gz "$url" &&
+  gzip -t mvp_diaphragmatic_hernia_eur.tsv.gz && echo "Hernia download verified"
+
+### FinnGen
+After creating an account with the website: https://elomake.helsinki.fi/lomakkeet/124935/lomake.html, the summary statistics for the two phenotypes (exposure: K11_REFLUX, outcome: K11_DIAHER) were downloaded.
+
+
