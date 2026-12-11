@@ -10,8 +10,28 @@ library(dplyr)
 library(data.table)
 library(TwoSampleMR)
 
+# Change this one line to point to your local clone.
+repo_root <- normalizePath("~/Documents/Bioinformatics/final_project", mustWork = TRUE)
+
+data_dir  <- file.path(repo_root, "data")
+ref_dir   <- file.path(repo_root, "ref")
+tools_dir <- file.path(repo_root, "tools")
+
+mvp_gerd_path <- file.path(data_dir, "mvp_gerd_eur.tsv.gz")
+mvp_hh_path   <- file.path(data_dir, "mvp_diaphragmatic_hernia_eur.tsv.gz")
+
+# Use the exact FinnGen filename you placed in data/.
+finn_gerd_path <- file.path(data_dir, "finngen_R13_K11_REFLUX.gz")
+finn_hh_path <- file.path(data_dir, "finngen_R13_K11_DIAHER.gz")
+
+# Shared prefix for EUR.bed, EUR.bim, and EUR.fam.
+bfile <- file.path(ref_dir, "EUR")
+
+# Use the path to the executable within tools/.
+plink_bin_path <- file.path(tools_dir, "plink")
+
 #Check contents of files
-mvp_gerd <- read.csv("~/Documents/Bioinformatics/mvp_gerd_eur.tsv.gz", sep="\t")
+mvp_gerd <- read.csv(mvp_gerd_path, sep="\t")
 
 #Filter GERD file for candidate instruments
 #Cutoff pval < 5e-8, yielding 4557 rows out of original 19,707,129
@@ -36,9 +56,9 @@ gerd_for_clump$id.exposure <- "MVP_GERD_EUR"
 #EUR reference panel had 4087/4557 SNPs (470 SNPs missing from ref panel)
 #Need to refer to bfile and plink file locally due to an error accessing OpenGWAS
 
-bfile <- path.expand("~/Documents/Bioinformatics/1kg_EUR/EUR")
-plink_bin <- path.expand("~/Documents/Bioinformatics/plink_mac/plink")
-file.exists(plink_bin)
+bfile <- path.expand(bfile)
+plink_bin <- path.expand(plink_bin_path)
+file.exists(plink_bin_path)
 mvp_gerd_clumped <- clump_data(
   gerd_for_clump,
   pop = "EUR",
@@ -52,7 +72,7 @@ mvp_gerd_clumped <- clump_data(
 nrow(mvp_gerd_clumped)
 
 #Find lead GERD SNPs in the HH file
-mvp_hh <- read.csv("~/Documents/Bioinformatics/mvp_diaphragmatic_hernia_eur.tsv.gz", sep="\t")
+mvp_hh <- read.csv(mvp_hh_path, sep="\t")
 
 mvp_shared_snps <- mvp_hh %>% filter(SNP_ID %in% mvp_gerd_clumped$SNP)
 
@@ -172,10 +192,10 @@ mvp_gerd_hh_ivw[, c("nsnp", "or", "or_lower", "or_upper", "pval")]
 ## FinnGen Analysis
 ## Finding SNPs shared with MVP GERD instrument SNPs from earlier
 ## No instruments with Finn GERD met cutoff of pval < 5e-8, min pval 7.91e-8
-finn_gerd <- read.csv("~/Documents/Bioinformatics/summary_stats_finngen_R13_K11_REFLUX.gz", sep="\t")
+finn_gerd <- read.csv(finn_gerd_path, sep="\t")
 min(finn_gerd$pval, na.rm = TRUE)
 
-finn_hh <- read.csv("~/Documents/Bioinformatics/summary_stats_finngen_R13_K11_DIAHER.gz", sep="\t")
+finn_hh <- read.csv(finn_hh_path, sep="\t")
 
 #Filter finn HH file for matching SNPs in MVP GERD
 #71 matching SNPs found in Finn HH
