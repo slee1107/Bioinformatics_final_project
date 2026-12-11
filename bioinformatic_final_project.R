@@ -21,8 +21,8 @@ mvp_gerd_path <- file.path(data_dir, "mvp_gerd_eur.tsv.gz")
 mvp_hh_path   <- file.path(data_dir, "mvp_diaphragmatic_hernia_eur.tsv.gz")
 
 # Use the exact FinnGen filename you placed in data/.
-finn_gerd_path <- file.path(data_dir, "finngen_R13_K11_REFLUX.gz")
-finn_hh_path <- file.path(data_dir, "finngen_R13_K11_DIAHER.gz")
+finn_gerd_path <- file.path(data_dir, "summary_stats_finngen_R13_K11_REFLUX.gz")
+finn_hh_path <- file.path(data_dir, "summary_stats_finngen_R13_K11_DIAHER.gz")
 
 # Shared prefix for EUR.bed, EUR.bim, and EUR.fam.
 bfile <- file.path(ref_dir, "EUR")
