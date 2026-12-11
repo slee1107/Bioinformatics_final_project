@@ -25,11 +25,13 @@ The MVP summary statistics for the two phenotypes (exposure: GERD, phecode 530.1
 url='https://ftp.ncbi.nlm.nih.gov/dbgap/studies/phs002453/analyses/GIA/phs002453.MVP_R4.1000G_AGR.GIA.PheCodes_DigestiveSystem_batch1.analysis-PI.MULTI.tar'
 
 #GERD, phecode 530.11
+
 curl -fL --range 137350226944-137927808654 --max-filesize 577581711 \
   -o mvp_gerd_eur.tsv.gz "$url" &&
   gzip -t mvp_gerd_eur.tsv.gz && echo "GERD download verified"
 
 #Diaphragmatic hernia, phecode 550.2
+
 curl -fL --range 144890681856-145480419896 --max-filesize 589738041 \
   -o mvp_diaphragmatic_hernia_eur.tsv.gz "$url" &&
   gzip -t mvp_diaphragmatic_hernia_eur.tsv.gz && echo "Hernia download verified"
