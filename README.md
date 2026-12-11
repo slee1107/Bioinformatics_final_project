@@ -15,7 +15,9 @@ Two main analyses were performed: (1) MVP GERD -> MVP Diaphragmatic Hernia (2) M
 
 ## Data sources
 
-All SNP summary stats are in the /data folder.
+After downloading the SNP summary stats from each dataset, please place them in the repo's /data folder.
+
+**Alternatively, the data and reference files are located in my CoCalc account under the P001_Final_Project_Data/.**
 
 ### Million Veteran Program
 The MVP summary statistics for the two phenotypes (exposure: GERD, phecode 530.11, outcome: diaphragmatic hernia, phecode 550.2) using the following in the terminal:
