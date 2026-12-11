@@ -51,7 +51,7 @@ tar -xvzf "1kg.v3 (1).tgz" -C 1kg_EUR \
   --include='*EUR.bim' \
   --include='*EUR.fam'
 
-**Please create a ref/ folder to place the above LD reference files at the same level as this repo if you are separately downloading the EUR files**
+**Please place the above LD reference files in the ref/ folder in this repo if you are separately downloading the EUR files**
 
 **LD clumping requires PLINK 1.9**. For CoCalc, download the Linux build from the official PLINK download page (https://www.cog-genomics.org/plink/1.9/#download), place the executable at tools/plink, and run chmod +x tools/plink. If running local, then download the Mac equivalent PLINK.
 
